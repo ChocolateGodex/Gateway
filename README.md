@@ -1,4 +1,21 @@
-# ⚡ FamGate — FamPay & BharatPe Payment Gateway (+ Official PG Adapters)
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/ChocolateGodex/Gateway/main/assets/banner.png" alt="FamGate" width="100%">
+
+[![Python](https://img.shields.io/badge/Python-3.10+-050d08?style=for-the-badge&logo=python&logoColor=00ff88)](https://python.org)
+[![FastAPI](https://img.shields.io/badge/FastAPI-050d08?style=for-the-badge&logo=fastapi&logoColor=00ff88)](https://fastapi.tiangolo.com)
+[![License](https://img.shields.io/badge/License-MIT-00ff88?style=for-the-badge&labelColor=050d08)](LICENSE)
+[![Fee](https://img.shields.io/badge/Platform_Fee-0%25-00ff88?style=for-the-badge&labelColor=050d08)]()
+
+**FamPay · BharatPe · Razorpay · PhonePe · Paytm · Cashfree · MobiKwik**
+
+[Quick start](#quick-start) · [Credentials](#getting-your-credentials) · [API](#merchant-api-v1) · [Security](#security-notes-please-read)
+
+</div>
+
+---
+
+## ⚡ FamGate — FamPay & BharatPe Payment Gateway (+ Official PG Adapters)
 
 Self-hosted, 0%-fee UPI payment gateway for **FamPay** and **BharatPe** merchant accounts — with a merchant REST API, hosted checkout pages, HMAC-signed webhooks and full auto-verification. Your customers pay you directly; FamGate tells you when money lands. Since v2, it also orchestrates official payment gateways for merchants who prefer hosted, full-service checkouts — **Razorpay, PhonePe, Paytm, Cashfree and MobiKwik (Zaakpay)** — through the same orders pipeline.
 
@@ -165,3 +182,13 @@ famgate/
 - **PhonePe adapter implements Standard Checkout *V1* (salt-key checksum, `/pg/v1/*`) — the API used by all reference integrations and still offered by PhonePe.** PhonePe also operates a newer, separate **PG V2** (OAuth `client_id`/`client_version`/`client_secret`, host `https://api.phonepe.com/apis/hermes`, Java/PHP SDK models — see `fayyaztech/phonepe-gateway-pg-v2`); it is **not** implemented yet and is not interchangeable with V1 credentials.
 - Reference implementations reviewed against the adapters: `VivekNThakkar/phonepe-express`, `fayyaztech/phonepe-gateway-pg-v2`, `allenkiakshay/Phonepe-payment-gateway-nextjs`, `Tibinsunny/phonepe-kit`, `Revanray1/phonepe_paymentIntegration`, `ShivamAnand26/essentiora-phonepe-backend`, plus the referenced Paytm/Laravel/PHP/Dart samples and `knit-pay/upi-qr-code-payment-for-woocommerce` (which itself documents that UPI QR payments cannot be auto-verified without a merchant-feed API — the approach FamGate takes for FamPay/BharatPe). Their checksum recipes, status-poll checksums and callback handling match this codebase.
 - Paytm's checkout needs the customer's browser to load Paytm's JS; in pure-server-to-server flows prefer the status poll. MobiKwik (Zaakpay) settlement arrives via the `returnUrl` form POST; a background sweep re-checks pending orders server-side.
+
+---
+
+<div align="center">
+
+### ⚡ Built by [ChocolateGodex](https://github.com/ChocolateGodex)
+
+<sub>Zero fees over zero effort. Ship it in a night, fix it for a year.</sub>
+
+</div>
